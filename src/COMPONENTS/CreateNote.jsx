@@ -62,6 +62,7 @@ const CreateNote = ({
       // Clear inputs
       setTitle("");
       setNote("");
+      navigate("/");
     }
   };
   return (
