@@ -25,7 +25,8 @@ const CreateNote = ({
 
     if (editingNoteId) {
       // Update existing note
-      const updatedNotes = notes.map((n) =>
+      const safeNotes = Array.isArray(notes) ? notes : [];
+      const updatedNotes = safeNotes.map((n) =>
         n.id === editingNoteId
           ? {
               ...n,
@@ -53,7 +54,8 @@ const CreateNote = ({
       };
 
       // Update local list and localStorage
-      const updatedNotes = [...notes, newNote];
+      const safeNotes = Array.isArray(notes) ? notes : [];
+      const updatedNotes = [...safeNotes, newNote];
       setNotes(updatedNotes);
       localStorage.setItem("notes", JSON.stringify(updatedNotes));
 
