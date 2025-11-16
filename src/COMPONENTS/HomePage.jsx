@@ -25,6 +25,7 @@ const HomePage = ({
     setActiveNoteId(noteId);
   };
   const handleTouchStart = (e, noteId) => {
+    e.preventDefault();
     const touch = e.touches[0];
     timerRef.current = setTimeout(() => {
       const rect = e.currentTarget.getBoundingClientRect();
@@ -33,7 +34,7 @@ const HomePage = ({
         y: touch.clientY - rect.top,
       });
       setActiveNoteId(noteId);
-    }, 600); // long press = 600ms
+    }, 350); // long press = 600ms
   };
   const handleTouchEnd = () => {
     clearTimeout(timerRef.current);
@@ -111,7 +112,7 @@ const HomePage = ({
                 onClick={closeMenu}
                 className={`relative ${
                   darkMode ? "bg-white text-gray-950" : "bg-white text-gray-950"
-                } w-[70%] h-40 sm:w-[500px] rounded-2xl mt-[50px] p-4 border-2 border-gray-950 `}
+                } w-[70%] h-40 sm:w-[500px] rounded-2xl mt-[50px] p-4 border-2 border-gray-950 touch-none`}
               >
                 <h2 className="text-2xl font-bold overflow-hidden">Title: {note.title}</h2>
                 <p>Date: {new Date(note.id).toLocaleDateString()}</p>
