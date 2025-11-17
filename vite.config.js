@@ -27,8 +27,11 @@ const create404Page = () => {
 // Determine base path based on environment
 // Can be overridden with VITE_BASE_PATH environment variable
 // Vercel automatically sets VERCEL=1 during builds
-// Default: /React-App/ for GitHub Pages, / for Vercel
-const base = process.env.VITE_BASE_PATH || (process.env.VERCEL === "1" ? "/" : "/React-App/");
+// Default: /React-App/ for GitHub Pages, / for Vercel, but force "/" in dev
+const isDev = process.env.NODE_ENV === "development";
+const base =
+  process.env.VITE_BASE_PATH ||
+  (isDev ? "/" : process.env.VERCEL === "1" ? "/" : "/React-App/");
 
 // https://vite.dev/config/
 export default defineConfig({

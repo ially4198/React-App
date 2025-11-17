@@ -25,16 +25,21 @@ const HomePage = ({
     setActiveNoteId(noteId);
   };
   const handleTouchStart = (e, noteId) => {
-    e.preventDefault();
     const touch = e.touches[0];
+    const target = e.currentTarget;
+    const touchPoint = {
+      x: touch.clientX,
+      y: touch.clientY,
+    };
     timerRef.current = setTimeout(() => {
-      const rect = e.currentTarget.getBoundingClientRect();
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
       setMenuPosition({
-        x: touch.clientX - rect.left,
-        y: touch.clientY - rect.top,
+        x: touchPoint.x - rect.left,
+        y: touchPoint.y - rect.top,
       });
       setActiveNoteId(noteId);
-    }, 350); // long press = 600ms
+    }, 350); 
   };
   const handleTouchEnd = () => {
     clearTimeout(timerRef.current);
